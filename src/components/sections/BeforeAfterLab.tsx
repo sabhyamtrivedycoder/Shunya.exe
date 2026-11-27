@@ -1,5 +1,20 @@
+'use client';
+
+import dynamic from 'next/dynamic';
 import { useState } from 'react';
 import { AlertTriangle, CheckCircle2, Eye, Layers } from 'lucide-react';
+
+const CraftLayersScene = dynamic(
+  () => import('@/components/three/CraftLayersScene').then((mod) => mod.CraftLayersScene),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="flex h-60 w-full items-center justify-center rounded-lg border border-zinc-800 bg-zinc-950 font-mono text-xs text-zinc-500">
+        Loading 3D Layer Stack...
+      </div>
+    ),
+  }
+);
 
 type LabMode = 'vibe' | 'crafted';
 
@@ -49,7 +64,7 @@ export function BeforeAfterLab() {
               See the difference between AI-generated and custom-crafted.
             </h2>
             <p className="mt-3 max-w-2xl text-sm text-zinc-400 sm:text-base">
-              Toggle the live mockup below to inspect how shunya.exe transforms a typical vibe-coded SaaS hero into a credible, high-converting product surface.
+              Toggle the live mockup below to inspect how shunya.exe transforms a typical vibe-coded SaaS hero and Z-depth hierarchy into a credible, high-converting product surface.
             </p>
           </div>
 
@@ -189,7 +204,7 @@ export function BeforeAfterLab() {
             )}
           </div>
 
-          <div className="flex flex-col justify-between rounded-xl border border-zinc-800 bg-[#111114] p-6 lg:col-span-5">
+          <div className="flex min-w-0 flex-col justify-between gap-5 rounded-xl border border-zinc-800 bg-[#111114] p-6 lg:col-span-5">
             <div>
               <div className="flex items-center gap-2 font-mono text-xs">
                 {mode === 'vibe' ? (
@@ -204,9 +219,9 @@ export function BeforeAfterLab() {
 
               <h3 className="mt-3 text-xl font-semibold text-zinc-50">{currentNotes.heading}</h3>
 
-              <ul className="mt-5 space-y-3">
+              <ul className="mt-4 space-y-2.5">
                 {currentNotes.points.map((point) => (
-                  <li key={point} className="flex items-start gap-2.5 text-sm text-zinc-300">
+                  <li key={point} className="flex items-start gap-2.5 text-xs text-zinc-300 sm:text-sm">
                     <Eye className="mt-0.5 h-4 w-4 shrink-0 text-zinc-500" />
                     <span>{point}</span>
                   </li>
@@ -214,11 +229,7 @@ export function BeforeAfterLab() {
               </ul>
             </div>
 
-            <div className="mt-6 rounded-lg border border-zinc-800 bg-zinc-950 p-3.5 font-mono text-xs text-zinc-400">
-              {mode === 'vibe'
-                ? 'Switch to "After: shunya.exe" to inspect how structural hierarchy fixes conversion.'
-                : 'Want this exact level of craft applied to your codebase or taught to your team? Scroll to Learn or Estimate below.'}
-            </div>
+            <CraftLayersScene expanded={mode === 'crafted'} />
           </div>
         </div>
       </div>

@@ -5,9 +5,9 @@
   "type": "module",
   "description": "shunya.exe - AI-native product engineering, SaaS, and spatial software agency.",
   "scripts": {
-    "dev": "vite",
-    "build": "tsc -b && vite build",
-    "preview": "vite preview",
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
     "typecheck": "tsc --noEmit"
   },
   "repository": {
@@ -15,20 +15,25 @@
     "url": "git+https://github.com/sabhyamtrivedycoder/Shunya.exe.git"
   },
   "dependencies": {
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.2",
     "clsx": "^2.1.1",
     "framer-motion": "^12.38.0",
     "lucide-react": "^1.0.0",
+    "next": "^16.4.6",
     "react": "^19.2.4",
     "react-dom": "^19.2.4",
-    "tailwind-merge": "^3.5.0"
+    "tailwind-merge": "^3.5.0",
+    "three": "^0.187.0"
   },
   "devDependencies": {
-    "@tailwindcss/vite": "^4.2.2",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "26.6.11",
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.33",
-    "@vitejs/plugin-react": "^6.0.1",
+    "@types/three": "^0.187.0",
+    "postcss": "^8.5.34",
     "tailwindcss": "^4.2.2",
-    "typescript": "^6.0.2",
-    "vite": "^8.0.2"
+    "typescript": "^6.0.2"
   }
 }

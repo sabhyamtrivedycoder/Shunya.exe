@@ -1,18 +1,20 @@
-import { useState } from 'react';
-import { MarketProvider } from './context/MarketContext';
-import { Navbar } from './components/layout/Navbar';
-import { Footer } from './components/layout/Footer';
-import { Hero } from './components/sections/Hero';
-import { BeforeAfterLab } from './components/sections/BeforeAfterLab';
-import { LearnPlaybook } from './components/sections/LearnPlaybook';
-import { ServicesMatrix } from './components/sections/ServicesMatrix';
-import { CaseStudies } from './components/sections/CaseStudies';
-import { ScopeEstimator } from './components/sections/ScopeEstimator';
-import { PricingTiers } from './components/sections/PricingTiers';
-import { FAQSection } from './components/sections/FAQSection';
-import { BriefModal, type BriefPrefill } from './components/ui/BriefModal';
+'use client';
 
-export function App() {
+import { useState } from 'react';
+import { MarketProvider } from '@/context/MarketContext';
+import { Navbar } from '@/components/layout/Navbar';
+import { Footer } from '@/components/layout/Footer';
+import { Hero } from '@/components/sections/Hero';
+import { BeforeAfterLab } from '@/components/sections/BeforeAfterLab';
+import { LearnPlaybook } from '@/components/sections/LearnPlaybook';
+import { ServicesMatrix } from '@/components/sections/ServicesMatrix';
+import { CaseStudies } from '@/components/sections/CaseStudies';
+import { ScopeEstimator } from '@/components/sections/ScopeEstimator';
+import { PricingTiers } from '@/components/sections/PricingTiers';
+import { FAQSection } from '@/components/sections/FAQSection';
+import { BriefModal, type BriefPrefill } from '@/components/ui/BriefModal';
+
+export function HomePageClient() {
   const [modalOpen, setModalOpen] = useState(false);
   const [briefPrefill, setBriefPrefill] = useState<BriefPrefill | null>(null);
 
@@ -50,5 +52,3 @@ export function App() {
     </MarketProvider>
   );
 }
-
-export default App;

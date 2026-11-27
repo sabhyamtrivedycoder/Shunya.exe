@@ -6,17 +6,18 @@
 
 ## Core Capabilities
 
-- **Vibe-to-Craft Makeover**: Complete typography, layout hierarchy, copy, and responsive refactor in 48-72h sprints.
-- **Interactive Before & After Lab**: Live side-by-side comparison showing why default AI templates fail and how structural craft fixes them.
+- **Interactive 3D Spatial Craft Core (`Three.js` / `React Three Fiber`)**: Real-time WebGL hero sculpture with live `WIREFRAME` vs `CRAFTED` mode switching and interactive orbit controls.
+- **Interactive Before & After Lab + 3D Z-Depth Layer Stack**: Live side-by-side comparison paired with an interactive 3D UI layer inspector showing why flat AI templates fail and how structural craft fixes them.
 - **Learn the Craft Playbook & 1-on-1 Coaching**: Practical rules and custom agent design-system prompts so builders never ship generic UI again.
 - **Dual-Market INR / USD Scope Estimator**: Real-time project configuration and sprint estimation for India and international clients.
 
 ## Stack
 
+- Next.js 16 App Router (`output: 'export'` static export, zero `index.html`)
 - React 19 + TypeScript
-- Vite + Tailwind CSS v4
-- Framer Motion + Lucide Icons
-- GitHub Actions -> GitHub Pages CI/CD
+- Three.js + React Three Fiber + `@react-three/drei`
+- Tailwind CSS v4 + Framer Motion + Lucide Icons
+- GitHub Actions -> GitHub Pages CI/CD (`out/`)
 
 ## Local Development
 
@@ -25,9 +26,9 @@ npm install
 npm run dev
 ```
 
-## Build & Typecheck
+## Typecheck & Static Export
 
 ```bash
-npx tsc --noEmit
+npm run typecheck
 npm run build
 ```

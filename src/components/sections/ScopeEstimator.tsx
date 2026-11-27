@@ -1,3 +1,5 @@
+'use client';
+
 import { useMemo, useState } from 'react';
 import { ArrowRight, Check, SlidersHorizontal } from 'lucide-react';
 import { useMarket } from '../../context/MarketContext';

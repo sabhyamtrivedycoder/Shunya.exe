@@ -1,3 +1,5 @@
+'use client';
+
 import { useState } from 'react';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
 import { CurrencyToggle } from '../ui/CurrencyToggle';

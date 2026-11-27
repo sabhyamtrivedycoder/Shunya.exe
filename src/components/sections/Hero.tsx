@@ -1,17 +1,25 @@
+'use client';
+
+import dynamic from 'next/dynamic';
 import { motion } from 'framer-motion';
-import { ArrowRight, Sparkles, Terminal } from 'lucide-react';
-import { PROOF_METRICS } from '../../data/agencyData';
+import { ArrowRight, Sparkles } from 'lucide-react';
+import { PROOF_METRICS } from '@/data/agencyData';
+
+const HeroCraftScene = dynamic(
+  () => import('@/components/three/HeroCraftScene').then((mod) => mod.HeroCraftScene),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="flex h-[400px] w-full items-center justify-center rounded-xl border border-zinc-800 bg-[#0D0D10] font-mono text-xs text-zinc-500 sm:h-[450px]">
+        Initializing WebGL Craft Core...
+      </div>
+    ),
+  }
+);
 
 interface HeroProps {
   onOpenBrief: () => void;
 }
-
-const AUDIT_CHECKS = [
-  { rule: 'Typography scale & pairing', status: 'PASS', detail: 'Space Grotesk + JetBrains Mono' },
-  { rule: 'Generic purple-blur removal', status: 'FIXED', detail: 'Replaced with #09090B surface hierarchy' },
-  { rule: 'Interactive product proof', status: 'ACTIVE', detail: 'Live Before/After Craft Lab mounted' },
-  { rule: 'India (INR) + Global (USD)', status: 'READY', detail: 'Dual-market scope estimator synced' },
-];
 
 export function Hero({ onOpenBrief }: HeroProps) {
   return (
@@ -70,43 +78,9 @@ export function Hero({ onOpenBrief }: HeroProps) {
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.1 }}
-            className="lg:col-span-5"
+            className="min-w-0 lg:col-span-5"
           >
-            <div className="rounded-xl border border-zinc-800 bg-[#111114] shadow-2xl">
-              <div className="flex items-center justify-between border-b border-zinc-800 px-4 py-3 font-mono text-xs text-zinc-400">
-                <div className="flex items-center gap-2">
-                  <Terminal className="h-3.5 w-3.5 text-emerald-400" />
-                  <span>shunya-audit.exe</span>
-                </div>
-                <span className="rounded bg-emerald-500/10 px-2 py-0.5 text-[10px] text-emerald-400">
-                  LIVE DIAGNOSTIC
-                </span>
-              </div>
-
-              <div className="space-y-3 p-4 font-mono text-xs">
-                <div className="rounded-md border border-zinc-800/90 bg-zinc-950 p-3 text-zinc-400">
-                  <span className="text-zinc-600">$</span> npx shunya-audit --target your-site
-                  <div className="mt-1 text-emerald-400">
-                    &gt; Detected: 4 common AI-template tells. Applying craft pass...
-                  </div>
-                </div>
-
-                {AUDIT_CHECKS.map((item) => (
-                  <div
-                    key={item.rule}
-                    className="flex items-start justify-between gap-3 rounded-md border border-zinc-800/70 bg-zinc-950/60 p-3"
-                  >
-                    <div>
-                      <div className="text-zinc-200">{item.rule}</div>
-                      <div className="mt-0.5 text-[11px] text-zinc-500">{item.detail}</div>
-                    </div>
-                    <span className="shrink-0 rounded border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 text-[10px] font-semibold text-emerald-400">
-                      {item.status}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </div>
+            <HeroCraftScene />
           </motion.div>
         </div>
       </div>

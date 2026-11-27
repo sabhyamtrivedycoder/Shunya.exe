@@ -1,3 +1,5 @@
+'use client';
+
 import { useMarket } from '../../context/MarketContext';
 
 export function CurrencyToggle() {

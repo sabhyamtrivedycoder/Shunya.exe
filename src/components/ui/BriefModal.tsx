@@ -1,3 +1,5 @@
+'use client';
+
 import { useEffect, useState, type FormEvent } from 'react';
 import { Check, Copy, Mail, X } from 'lucide-react';
 import { AGENCY_CONTACT } from '../../data/agencyData';
