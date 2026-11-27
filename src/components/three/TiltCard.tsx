@@ -54,9 +54,7 @@ export function TiltCard({ children, className = '', maxTilt = 5 }: TiltCardProp
           background: `radial-gradient(360px circle at ${glowPos.x}% ${glowPos.y}%, rgba(16, 185, 129, 0.10), transparent 65%)`,
         }}
       />
-      <div className="relative h-full" style={{ transform: 'translateZ(10px)' }}>
-        {children}
-      </div>
+      <div className="relative h-full">{children}</div>
     </div>
   );
 }

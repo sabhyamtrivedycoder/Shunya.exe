@@ -2,7 +2,8 @@
 
 import dynamic from 'next/dynamic';
 import { useState } from 'react';
-import { AlertTriangle, CheckCircle2, Eye, Layers } from 'lucide-react';
+import { AlertTriangle, ArrowRight, CheckCircle2, Eye, Layers } from 'lucide-react';
+import type { BriefPrefill } from '@/components/ui/BriefModal';
 
 const CraftLayersScene = dynamic(
   () => import('@/components/three/CraftLayersScene').then((mod) => mod.CraftLayersScene),
@@ -17,6 +18,10 @@ const CraftLayersScene = dynamic(
 );
 
 type LabMode = 'vibe' | 'crafted';
+
+interface BeforeAfterLabProps {
+  onOpenBrief: (prefill?: BriefPrefill) => void;
+}
 
 const COMPARISON_NOTES: Record<
   LabMode,
@@ -48,7 +53,7 @@ const COMPARISON_NOTES: Record<
   },
 };
 
-export function BeforeAfterLab() {
+export function BeforeAfterLab({ onOpenBrief }: BeforeAfterLabProps) {
   const [mode, setMode] = useState<LabMode>('crafted');
   const currentNotes = COMPARISON_NOTES[mode];
 
@@ -103,15 +108,19 @@ export function BeforeAfterLab() {
         </div>
 
         <div className="mt-10 grid gap-6 lg:grid-cols-12">
-          <div className="lg:col-span-7">
+          <div className="min-w-0 lg:col-span-7">
             {mode === 'vibe' ? (
               <div className="relative overflow-hidden rounded-xl border border-purple-500/30 bg-gradient-to-br from-slate-900 via-purple-950/70 to-indigo-950 p-6 shadow-2xl">
                 <div className="pointer-events-none absolute -top-20 -right-20 h-56 w-56 rounded-full bg-fuchsia-500/25 blur-3xl" />
                 <div className="flex items-center justify-between border-b border-white/10 pb-3 text-xs text-purple-200/80">
                   <span className="font-semibold">NexusFlow AI</span>
-                  <span className="rounded-full bg-gradient-to-r from-purple-500 to-pink-500 px-3 py-1 text-[11px] font-medium text-white">
+                  <button
+                    type="button"
+                    onClick={() => setMode('crafted')}
+                    className="rounded-full bg-gradient-to-r from-purple-500 to-pink-500 px-3 py-1 text-[11px] font-medium text-white transition-opacity hover:opacity-90 cursor-pointer"
+                  >
                     Get Started Free
-                  </span>
+                  </button>
                 </div>
 
                 <div className="py-8 text-center">
@@ -125,29 +134,38 @@ export function BeforeAfterLab() {
                     Elevate your productivity to the next level with our cutting-edge, revolutionary cloud solution powered by intelligent automation.
                   </p>
                   <div className="mt-5 flex justify-center gap-3">
-                    <span className="rounded-full bg-gradient-to-r from-indigo-500 to-purple-500 px-4 py-2 text-xs font-semibold text-white shadow-lg shadow-purple-500/30">
+                    <button
+                      type="button"
+                      onClick={() => setMode('crafted')}
+                      className="rounded-full bg-gradient-to-r from-indigo-500 to-purple-500 px-4 py-2 text-xs font-semibold text-white shadow-lg shadow-purple-500/30 transition-transform hover:scale-105 cursor-pointer"
+                    >
                       Start Free Trial
-                    </span>
-                    <span className="rounded-full border border-white/20 px-4 py-2 text-xs text-purple-100">
+                    </button>
+                    <a
+                      href="#playbook"
+                      className="rounded-full border border-white/20 px-4 py-2 text-xs text-purple-100 transition-colors hover:bg-white/10"
+                    >
                       Learn More
-                    </span>
+                    </a>
                   </div>
                 </div>
 
                 <div className="grid gap-3 sm:grid-cols-3">
                   {['Blazing Fast', 'Smart Insights', 'Enterprise Scale'].map((card) => (
-                    <div
+                    <button
                       key={card}
-                      className="rounded-xl border border-white/10 bg-white/5 p-3.5 text-center backdrop-blur"
+                      type="button"
+                      onClick={() => setMode('crafted')}
+                      className="rounded-xl border border-white/10 bg-white/5 p-3.5 text-center backdrop-blur transition-colors hover:border-white/25 cursor-pointer"
                     >
                       <div className="mx-auto flex h-7 w-7 items-center justify-center rounded-lg bg-purple-500/30 text-purple-200">
                         <Layers className="h-3.5 w-3.5" />
                       </div>
                       <div className="mt-2 text-xs font-semibold text-white">{card}</div>
                       <div className="mt-1 text-[11px] text-purple-200/60">
-                        Seamless next-gen tools for modern teams.
+                        Click to see crafted upgrade.
                       </div>
-                    </div>
+                    </button>
                   ))}
                 </div>
               </div>
@@ -158,9 +176,13 @@ export function BeforeAfterLab() {
                     <span className="h-2 w-2 rounded-full bg-emerald-400" />
                     <span>nexusflow.io</span>
                   </div>
-                  <span className="rounded border border-zinc-700 bg-zinc-950 px-2.5 py-1 text-[11px] text-zinc-200">
+                  <button
+                    type="button"
+                    onClick={() => onOpenBrief()}
+                    className="rounded border border-zinc-700 bg-zinc-950 px-2.5 py-1 text-[11px] text-zinc-200 transition-colors hover:border-emerald-500/60 hover:text-emerald-400 cursor-pointer"
+                  >
                     Book 15m Demo
-                  </span>
+                  </button>
                 </div>
 
                 <div className="grid gap-6 py-6 sm:grid-cols-12 sm:items-center">
@@ -175,9 +197,13 @@ export function BeforeAfterLab() {
                       Connect Zendesk or WhatsApp Business in 4 minutes. Verified answers pulled strictly from your docs and order API.
                     </p>
                     <div className="mt-4 flex flex-wrap items-center gap-2.5">
-                      <span className="rounded-md bg-emerald-500 px-3.5 py-2 text-xs font-semibold text-zinc-950">
-                        Run Live Sandbox
-                      </span>
+                      <a
+                        href="#estimator"
+                        className="inline-flex items-center gap-1.5 rounded-md bg-emerald-500 px-3.5 py-2 text-xs font-semibold text-zinc-950 transition-colors hover:bg-emerald-400"
+                      >
+                        Estimate This Makeover
+                        <ArrowRight className="h-3.5 w-3.5" />
+                      </a>
                       <span className="font-mono text-[11px] text-zinc-400">
                         SOC2-ready · 99.94% uptime
                       </span>

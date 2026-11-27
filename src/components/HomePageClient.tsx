@@ -18,31 +18,26 @@ export function HomePageClient() {
   const [modalOpen, setModalOpen] = useState(false);
   const [briefPrefill, setBriefPrefill] = useState<BriefPrefill | null>(null);
 
-  const openGeneralBrief = () => {
-    setBriefPrefill(null);
-    setModalOpen(true);
-  };
-
-  const openPrefilledBrief = (prefill: BriefPrefill) => {
-    setBriefPrefill(prefill);
+  const openBrief = (prefill?: BriefPrefill) => {
+    setBriefPrefill(prefill ?? null);
     setModalOpen(true);
   };
 
   return (
     <MarketProvider>
       <div className="min-h-screen bg-[#09090B] text-[#FAFAFA]">
-        <Navbar onOpenBrief={openGeneralBrief} />
+        <Navbar onOpenBrief={() => openBrief()} />
         <main>
-          <Hero onOpenBrief={openGeneralBrief} />
-          <BeforeAfterLab />
+          <Hero onOpenBrief={() => openBrief()} />
+          <BeforeAfterLab onOpenBrief={openBrief} />
           <LearnPlaybook />
-          <ServicesMatrix />
+          <ServicesMatrix onSelectService={openBrief} />
           <CaseStudies />
-          <ScopeEstimator onLockScope={openPrefilledBrief} />
-          <PricingTiers onSelectTier={openPrefilledBrief} />
+          <ScopeEstimator onLockScope={openBrief} />
+          <PricingTiers onSelectTier={openBrief} />
           <FAQSection />
         </main>
-        <Footer onOpenBrief={openGeneralBrief} />
+        <Footer onOpenBrief={() => openBrief()} />
         <BriefModal
           open={modalOpen}
           onClose={() => setModalOpen(false)}
