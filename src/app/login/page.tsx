@@ -2,44 +2,48 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { Shield, Key, Lock, UserCheck, ArrowRight, CheckCircle2, AlertCircle, RefreshCw } from 'lucide-react';
+import { Shield, Key, ArrowRight, CheckCircle2, RefreshCw, UserCheck } from 'lucide-react';
 
 interface DemoAccount {
   role: string;
-  email: string;
+  username: string;
   badge: string;
   description: string;
+  defaultPassword: string;
   permissions: string[];
 }
 
 const DEMO_ACCOUNTS: DemoAccount[] = [
   {
-    role: 'Security Administrator',
-    email: 'admin@shunya.exe',
+    role: 'Admin Demo Account',
+    username: 'demo_admin',
     badge: 'SUPERUSER',
-    description: 'Full access to scenario orchestration, flag generation, telemetry logs, and platform metrics.',
+    description: 'Full administrative access to platform governance, scenario orchestration, telemetry logs, and metrics.',
+    defaultPassword: 'Admin#Aeon92X',
     permissions: ['manage_scenarios', 'view_flag_hashes', 'view_telemetry', 'system_diagnostics'],
   },
   {
-    role: 'Threat Intelligence Analyst',
-    email: 'analyst@shunya.exe',
-    badge: 'ANALYST',
-    description: 'Audit attack submissions, analyze payload traces, review metrics, and inspect solve rates.',
+    role: 'Auditor Demo Account',
+    username: 'demo_auditor',
+    badge: 'AUDITOR',
+    description: 'Security & compliance auditing, challenge submission analysis, payload auditing, and solve metrics inspection.',
+    defaultPassword: 'Audit$Scan74K',
     permissions: ['audit_submissions', 'read_scenarios', 'export_metrics', 'view_audit_logs'],
   },
   {
-    role: 'Student / Security Candidate',
-    email: 'student@shunya.exe',
-    badge: 'CANDIDATE',
-    description: 'Interactive challenge access, live sandbox execution, flag submission, and leaderboard ranking.',
-    permissions: ['execute_scenarios', 'submit_flags', 'view_public_leaderboard'],
+    role: 'Technician Demo Account',
+    username: 'demo_technician',
+    badge: 'TECHNICIAN',
+    description: 'Diagnostic tools, environment sandbox execution, scanner verification, and live flag testing.',
+    defaultPassword: 'Tech&Node58M',
+    permissions: ['execute_scenarios', 'submit_flags', 'run_diagnostics'],
   },
 ];
 
 export default function LoginPage() {
   const [selectedRole, setSelectedRole] = useState<DemoAccount>(DEMO_ACCOUNTS[0]);
-  const [email, setEmail] = useState<string>(DEMO_ACCOUNTS[0].email);
-  const [password, setPassword] = useState<string>('Demo@2026!');
+  const [username, setUsername] = useState<string>(DEMO_ACCOUNTS[0].username);
+  const [password, setPassword] = useState<string>(DEMO_ACCOUNTS[0].defaultPassword);
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [activeSession, setActiveSession] = useState<{
     account: DemoAccount;
@@ -49,8 +53,8 @@ export default function LoginPage() {
 
   const selectAccount = (account: DemoAccount) => {
     setSelectedRole(account);
-    setEmail(account.email);
-    setPassword('Demo@2026!');
+    setUsername(account.username);
+    setPassword(account.defaultPassword);
     setActiveSession(null);
   };
 
@@ -62,10 +66,10 @@ export default function LoginPage() {
       setIsLoading(false);
       setActiveSession({
         account: selectedRole,
-        token: `eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.shunya_${selectedRole.badge.toLowerCase()}_sess_${Date.now()}`,
+        token: `eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.shunya_${selectedRole.username}_sess_${Date.now()}`,
         loginTime: new Date().toISOString(),
       });
-    }, 600);
+    }, 500);
   };
 
   const handleLogout = () => {
@@ -86,28 +90,28 @@ export default function LoginPage() {
         </Link>
         <div className="flex items-center gap-3 font-mono text-xs text-neutral-400">
           <span className="inline-block w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-          <span>CYBER CORE AUTH V1.0</span>
+          <span>PORTAL AUTH V1.0</span>
         </div>
       </header>
 
-      {/* Main Content Area */}
+      {/* Main Content */}
       <main className="max-w-5xl mx-auto w-full my-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {/* Left Column: Preset Demo Accounts */}
         <div className="lg:col-span-5 flex flex-col gap-4">
           <div className="bg-neutral-900/60 border border-neutral-800 rounded-xl p-5">
             <h2 className="font-mono text-xs uppercase tracking-wider text-neutral-400 mb-2">
-              Evaluation Demo Accounts
+              Hosted Demo Accounts
             </h2>
             <p className="text-xs text-neutral-400 mb-4">
-              Select one of the 3 pre-configured candidate accounts below to autofill credentials and test role permissions.
+              Select one of the three evaluation accounts below to test role-based authentication and permissions.
             </p>
 
             <div className="flex flex-col gap-2.5">
               {DEMO_ACCOUNTS.map((acc) => {
-                const isSelected = selectedRole.email === acc.email;
+                const isSelected = selectedRole.username === acc.username;
                 return (
                   <button
-                    key={acc.email}
+                    key={acc.username}
                     type="button"
                     onClick={() => selectAccount(acc)}
                     className={`text-left p-3.5 rounded-lg border transition-all ${
@@ -124,7 +128,7 @@ export default function LoginPage() {
                         className={`text-[10px] font-mono px-2 py-0.5 rounded font-bold ${
                           acc.badge === 'SUPERUSER'
                             ? 'bg-rose-500/10 text-rose-400 border border-rose-500/30'
-                            : acc.badge === 'ANALYST'
+                            : acc.badge === 'AUDITOR'
                             ? 'bg-amber-500/10 text-amber-400 border border-amber-500/30'
                             : 'bg-cyan-500/10 text-cyan-400 border border-cyan-500/30'
                         }`}
@@ -132,7 +136,9 @@ export default function LoginPage() {
                         {acc.badge}
                       </span>
                     </div>
-                    <div className="font-mono text-xs text-neutral-400 mb-1">{acc.email}</div>
+                    <div className="font-mono text-xs text-cyan-400 font-medium mb-1">
+                      Username: {acc.username}
+                    </div>
                     <p className="text-[11px] text-neutral-500 line-clamp-2">{acc.description}</p>
                   </button>
                 );
@@ -146,7 +152,7 @@ export default function LoginPage() {
               https://shunya-api.onrender.com/api/v1/
             </div>
             <div className="text-[10px] text-neutral-500 mt-1">
-              Connects to Django REST Framework backend with CORS enabled.
+              Connected to Django REST Framework backend service.
             </div>
           </div>
         </div>
@@ -155,7 +161,7 @@ export default function LoginPage() {
         <div className="lg:col-span-7">
           <div className="bg-neutral-900/80 border border-neutral-800 rounded-xl p-6 sm:p-8 backdrop-blur shadow-2xl">
             {activeSession ? (
-              /* Authenticated State Display */
+              /* Authenticated State */
               <div className="flex flex-col gap-5">
                 <div className="flex items-start justify-between border-b border-neutral-800 pb-4">
                   <div className="flex items-center gap-3">
@@ -164,35 +170,35 @@ export default function LoginPage() {
                     </div>
                     <div>
                       <h3 className="font-mono text-base font-bold text-neutral-100">
-                        Session Authenticated
+                        Authenticated as {activeSession.account.username}
                       </h3>
                       <p className="text-xs text-neutral-400 font-mono">
-                        Active Role: {activeSession.account.role}
+                        Role: {activeSession.account.role}
                       </p>
                     </div>
                   </div>
                   <span className="text-xs font-mono px-2.5 py-1 rounded bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 font-bold">
-                    ONLINE
+                    ACTIVE
                   </span>
                 </div>
 
                 <div className="bg-neutral-950 border border-neutral-800 rounded-lg p-4 font-mono text-xs flex flex-col gap-2">
                   <div className="flex justify-between border-b border-neutral-900 pb-1.5">
-                    <span className="text-neutral-500">Identity:</span>
-                    <span className="text-neutral-200">{activeSession.account.email}</span>
+                    <span className="text-neutral-500">Username:</span>
+                    <span className="text-neutral-200 font-bold">{activeSession.account.username}</span>
                   </div>
                   <div className="flex justify-between border-b border-neutral-900 pb-1.5">
-                    <span className="text-neutral-500">Privilege Level:</span>
+                    <span className="text-neutral-500">Privilege Badge:</span>
                     <span className="text-cyan-400">{activeSession.account.badge}</span>
                   </div>
                   <div className="flex justify-between border-b border-neutral-900 pb-1.5">
-                    <span className="text-neutral-500">Granted Permissions:</span>
+                    <span className="text-neutral-500">Permissions:</span>
                     <span className="text-neutral-300 text-right">
                       {activeSession.account.permissions.join(', ')}
                     </span>
                   </div>
                   <div className="flex flex-col gap-1 pt-1">
-                    <span className="text-neutral-500">Bearer Token:</span>
+                    <span className="text-neutral-500">Session JWT Token:</span>
                     <span className="text-[10px] text-neutral-400 break-all bg-neutral-900 p-2 rounded border border-neutral-800">
                       {activeSession.token}
                     </span>
@@ -224,38 +230,34 @@ export default function LoginPage() {
                     Sign In to Shunya.exe
                   </h3>
                   <p className="text-xs text-neutral-400 mt-1">
-                    Reviewers can log in instantly by selecting any demo role from the left panel.
+                    Select any evaluation account from the left to autofill and verify.
                   </p>
                 </div>
 
                 <div className="flex flex-col gap-4">
                   <div className="flex flex-col gap-1.5">
-                    <label className="font-mono text-xs text-neutral-400">Account Email</label>
-                    <div className="relative">
-                      <input
-                        type="email"
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
-                        required
-                        className="w-full bg-neutral-950 border border-neutral-800 rounded-lg px-3.5 py-2.5 font-mono text-xs text-neutral-200 focus:outline-none focus:border-cyan-500 transition-colors"
-                      />
-                    </div>
+                    <label className="font-mono text-xs text-neutral-400">Username</label>
+                    <input
+                      type="text"
+                      value={username}
+                      onChange={(e) => setUsername(e.target.value)}
+                      required
+                      className="w-full bg-neutral-950 border border-neutral-800 rounded-lg px-3.5 py-2.5 font-mono text-xs text-neutral-200 focus:outline-none focus:border-cyan-500 transition-colors"
+                    />
                   </div>
 
                   <div className="flex flex-col gap-1.5">
                     <div className="flex justify-between items-center">
                       <label className="font-mono text-xs text-neutral-400">Password</label>
-                      <span className="font-mono text-[10px] text-neutral-500">Autofilled</span>
+                      <span className="font-mono text-[10px] text-neutral-500">Autofilled for Evaluation</span>
                     </div>
-                    <div className="relative">
-                      <input
-                        type="password"
-                        value={password}
-                        onChange={(e) => setPassword(e.target.value)}
-                        required
-                        className="w-full bg-neutral-950 border border-neutral-800 rounded-lg px-3.5 py-2.5 font-mono text-xs text-neutral-200 focus:outline-none focus:border-cyan-500 transition-colors"
-                      />
-                    </div>
+                    <input
+                      type="password"
+                      value={password}
+                      onChange={(e) => setPassword(e.target.value)}
+                      required
+                      className="w-full bg-neutral-950 border border-neutral-800 rounded-lg px-3.5 py-2.5 font-mono text-xs text-neutral-200 focus:outline-none focus:border-cyan-500 transition-colors"
+                    />
                   </div>
                 </div>
 
@@ -267,18 +269,18 @@ export default function LoginPage() {
                   {isLoading ? (
                     <>
                       <RefreshCw className="w-3.5 h-3.5 animate-spin" />
-                      Authenticating Credentials...
+                      Authenticating {selectedRole.username}...
                     </>
                   ) : (
                     <>
-                      Log In as {selectedRole.role}
+                      Log In as {selectedRole.username}
                       <ArrowRight className="w-3.5 h-3.5" />
                     </>
                   )}
                 </button>
 
                 <div className="border-t border-neutral-800/80 pt-3 flex items-center justify-between text-[11px] font-mono text-neutral-500">
-                  <span>Selected Role: {selectedRole.badge}</span>
+                  <span>Selected: {selectedRole.username}</span>
                   <span className="text-cyan-500/80">3/3 Roles Configured</span>
                 </div>
               </form>
